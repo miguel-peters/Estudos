@@ -27,3 +27,26 @@ CRUD --> Create Read Update Delete
 
 o post adicionaria uma informação, não se sabe o <id>
 o put tem que procurar a info q quer ser trocado, precisa saber a posição (<id>) para ser trocado, necessitando de um segundo endpoint
+
+Comandos pro terminal:
+
+python -m venv .venv --> para criar o ambiente virtual
+
+.venv\Scripts\Activate.ps1 --> para ativar o ambiente virtual
+
+$env:FLASK_APP = "API2.py" --> definir as variáveis de ambiente do flask
+
+flask run --debug --> rodar o flask
+
+flask shell --> abrir o shell interativo
+
+db.create.all() --> criar as tabelas do banco de dados (dentro do shell)
+
+Get-Content .\API2.py --> ver o conteúdo de um arquivo direto no terminal
+
+netstat -ano | findstr :5000
+taskkill /PID <numero_do_pid> /F --> ver se tem algum processo preso
+
+Ctrl + C --> parar o servidor
+
+deactivate --> desativar o ambiente virtual
