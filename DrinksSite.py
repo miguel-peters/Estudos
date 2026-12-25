@@ -15,6 +15,9 @@ class Drink(db.Model):
     def __repr__(self):
         return f'{self.name} - {self.description}'
 
+with app.app_context():
+    db.create_all()
+
 @app.route('/')
 def index():
     return 'Hello'
@@ -32,23 +35,29 @@ def get_drinks():
 
     return {'drinks': output}
 
-@app.route('/drinks/<id>')
+@app.route('/drinks/<int:id>')
 def get_drink(id):
     drink = Drink.query.get_or_404(id)
     return {'name': drink.name, 'description': drink.description}
 
 @app.route('/drinks', methods=['POST'])
 def add_drink():
+    if not request.json or 'name' not in request.json:
+        return {"error": "name é obrigatório"}, 400
+
     drink = Drink(name=request.json['name'], description=request.json['description'])
     db.session.add(drink)
     db.session.commit()
     return {'id': drink.id}
 
-@app.route('/drinks/<id>', methods=['DELETE'])
+@app.route('/drinks/<int:id>', methods=['DELETE'])
 def delete_drink(id):
-    drink = Drink.query.get(id)
+    drink = db.session.get(Drink, id)
     if drink is None:
-        return {"error": "not found"}
+        return {"error": "not found"}, 404
     db.session.delete(drink)
     db.session.commit()
-    return {"message": "yeet!"}
+    return {"message": "Drink Removido"}
+
+if __name__ == "__main__":
+    app.run(debug=True)
